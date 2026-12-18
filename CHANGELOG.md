@@ -1,3 +1,10 @@
+## 4.2.0
+
+* Added Android Gradle Plugin 9 support (migrated to built-in Kotlin)
+* Updated AGP to 9.0.1, Gradle to 9.1.0
+* Removed the `kotlin-android` plugin; Kotlin JVM target is now set via `kotlin { compilerOptions }`
+* Raised the minimum Flutter version to 3.44.0 and Dart to 3.12.0
+
 ## 4.1.0
 
 * Updated Android SDK to 2.56.0
