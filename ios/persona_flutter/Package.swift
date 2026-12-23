@@ -6,14 +6,14 @@ import PackageDescription
 let package = Package(
     name: "persona_flutter",
     platforms: [
-        .iOS("13.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "persona-flutter", targets: ["persona_flutter"])
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/persona-id/inquiry-ios-2.git", exact: "2.55.0")
+        .package(url: "https://github.com/persona-id/inquiry-ios-2.git", exact: "5.1.1")
     ],
     targets: [
         .target(

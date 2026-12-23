@@ -2,15 +2,13 @@ group 'com.jorgefspereira.persona_flutter'
 version '1.0-SNAPSHOT'
 
 buildscript {
-    ext.kotlin_version = '2.1.0'
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.9.1'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath 'com.android.tools.build:gradle:9.3.1'
     }
 }
 
@@ -25,7 +23,6 @@ rootProject.allprojects {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
 
 android {
     namespace = "com.jorgefspereira.persona_flutter"
@@ -45,16 +42,17 @@ android {
         minSdk = 23
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-
     lint {
         disable 'InvalidPackage'
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-    implementation "com.withpersona.sdk2:inquiry:2.56.0"
+    implementation "com.withpersona.sdk2:inquiry:2.64.0"
 }
