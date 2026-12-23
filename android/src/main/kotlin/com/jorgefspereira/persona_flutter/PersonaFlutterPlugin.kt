@@ -146,10 +146,10 @@ class PersonaFlutterPlugin : FlutterPlugin, MethodCallHandler, EventChannel.Stre
                     // Theme Source logic similar to Java implementation
                     val themeSource = theme?.get("source") as? String
 
-                    builder = if (themeSource == "server") {
-                        builder?.theme(ServerThemeSource(themeResId))
-                    } else {
+                    builder = if (themeSource == "client") {
                         builder?.theme(ClientThemeSource(themeResId))
+                    } else {
+                        builder?.theme(ServerThemeSource(themeResId))
                     }
 
                     builder = builder?.styleVariant(styleVariant)
@@ -189,10 +189,10 @@ class PersonaFlutterPlugin : FlutterPlugin, MethodCallHandler, EventChannel.Stre
                     // Theme Source logic
                     val themeSource = theme?.get("source") as? String
 
-                    builder = if (themeSource == "server") {
-                        builder?.theme(ServerThemeSource(themeResId))
-                    } else {
+                    builder = if (themeSource == "client") {
                         builder?.theme(ClientThemeSource(themeResId))
+                    } else {
+                        builder?.theme(ServerThemeSource(themeResId))
                     }
                     
                     // Return Collected Data
