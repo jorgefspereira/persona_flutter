@@ -54,5 +54,5 @@ kotlin {
 }
 
 dependencies {
-    implementation "com.withpersona.sdk2:inquiry:2.56.0"
+    implementation "com.withpersona.sdk2:inquiry:2.64.0"
 }

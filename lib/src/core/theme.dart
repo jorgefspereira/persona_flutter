@@ -4,6 +4,9 @@ import 'enums.dart';
 
 /// Elements used to theme the Persona screens with custom colors, fonts,
 /// text sizes, and corner radius.
+///
+/// Only applied on Android. The iOS SDK no longer supports client-side
+/// theming, so this is ignored on iOS.
 class InquiryTheme {
   InquiryTheme({
     required this.source,

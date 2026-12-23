@@ -14,7 +14,8 @@ abstract class InquiryConfiguration {
   });
 
   /// Inquiry themes control the look and feel of a given flow.
-  /// Set theme source to [server] to be configurable in the Persona dashboard.
+  /// Defaults to the server theme configured in the Persona dashboard.
+  /// Client themes are only supported on Android; iOS ignores this value.
   final InquiryTheme? theme;
 
   /// Override the device locale with desired language.

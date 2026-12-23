@@ -20,6 +20,15 @@ _Important: Persona stopped support for **v1** on December 31, 2022. If you need
 
 Add `persona_flutter` as a [dependency in your pubspec.yaml file](https://flutter.io/platform-plugins/).
 
+## Migrating from 4.1.x to 5.0.0
+
+Version 5.0.0 updates the Persona Inquiry SDKs to Android 2.64.0 and iOS 5.1.1.
+
+- **iOS 15 required:** raise your app's iOS deployment target (and `platform :ios` in your Podfile, if you use CocoaPods) to 15.0 or later.
+- **No client-side theming on iOS:** the iOS SDK no longer supports client themes, so `InquiryTheme` is ignored on iOS. Configure the theme in the Persona Dashboard (optionally selecting it with `themeSetId`).
+- **Server theme by default on Android:** the Dashboard theme is now used unless a client theme is requested explicitly. Client-side theming is retired; move any `styles.xml` customizations to the Dashboard.
+- **Toolchain:** the plugin is built with AGP 9.3.1, Gradle 9.5.0 and built-in Kotlin, and works with JDK 25.
+
 ## Migrating from 4.0.x to 4.1.0
 
 Version 4.1.0 updates the Persona Inquiry SDKs to Android 2.56.0 and iOS 2.55.0. The Android SDK now requires a minimum SDK version of 23; update your app's `minSdk` if needed.
@@ -37,7 +46,7 @@ Version 4.0.0 includes several breaking changes:
 
 #### Requirements
 
-- iOS 13.0 or later is required.
+- iOS 15.0 or later is required.
 - Both Swift Package Manager and CocoaPods are supported. SwiftPM support needs a Flutter version that provides the `FlutterFramework` package (3.44 or later); with CocoaPods the plugin behaves as before. The Persona iOS SDK version is pinned identically in `ios/persona_flutter.podspec` and `ios/persona_flutter/Package.swift`.
 - Update your `ios/Runner/Info.plist`:
 
@@ -98,25 +107,7 @@ This SDK collects a user’s [App-Set ID](https://developer.android.com/trainin
 
 #### Theming
 
-Using the `styles.xml` of your app, you can set colors, buttons and more to customize the Persona flow to your own style. Just extend the base Persona style `Base.Persona.Inquiry2.Theme` and name it `Persona.Inquiry2.Theme`.
-
-```xml
-<style name="Persona.Inquiry2.Theme" parent="@style/Base.Persona.Inquiry2.Theme">
-    <item name="colorPrimary">#22CB8E</item>
-    <item name="colorAccent">#22CB8E</item>
-    <item name="colorPrimaryDark">#167755</item>
-</style>
-```
-
-and in your `InquiryConfiguration` set the theme:
-
-```dart
-...
-theme: InquiryTheme(source: InquiryThemeSource.client)
-...
-```
-
-_**Important:** Client side theming is **deprecated**. Themes can be managed in the Dashboard with Persona's visual editor. See the detailed [tutorial](https://help.withpersona.com/articles/6SIHupp847yaEuVMucKAff/tutorial-configure-a-theme-with-flow-editor/) for more information._
+Client-side theming (`styles.xml` overrides with `InquiryTheme(source: InquiryThemeSource.client)`) is **retired and should not be used**. It is no longer supported on iOS, and on Android it can cause UI issues with newer SDK screens. Manage themes in the Persona Dashboard with the visual editor instead (optionally selecting one with `themeSetId`). See the [tutorial](https://help.withpersona.com/articles/6SIHupp847yaEuVMucKAff/tutorial-configure-a-theme-with-flow-editor/) for details.
 
 ## Usage
 

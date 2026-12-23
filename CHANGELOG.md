@@ -1,3 +1,13 @@
+## 5.0.0
+
+* BREAKING: Updated iOS SDK to 5.1.1, which requires iOS 15.0 or later
+* BREAKING: iOS client-side theming was removed from the native SDK; `InquiryTheme` is now ignored on iOS and the Dashboard theme always applies
+* BREAKING: Android now uses the server (Dashboard) theme unless `InquiryTheme(source: InquiryThemeSource.client)` is set explicitly
+* Updated Android SDK to 2.64.0
+* Updated AGP to 9.3.1, Gradle to 9.5.0, Kotlin to 2.4.20 (builds with JDK 25)
+* Migrated the plugin and example app to built-in Kotlin (no Kotlin Gradle Plugin)
+* Example iOS app uses Swift Package Manager only (removed stale CocoaPods integration)
+
 ## 4.1.0
 
 * Updated Android SDK to 2.56.0
